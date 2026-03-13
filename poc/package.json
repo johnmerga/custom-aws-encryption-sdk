@@ -1,0 +1,22 @@
+{
+    "name": "vault-enc-sdk-poc",
+    "version": "1.0.0",
+    "private": true,
+    "description": "POC: AWS Encryption SDK + HashiCorp Vault Transit (envelope encryption + key rotation)",
+    "scripts": {
+        "encrypt": "ts-node src/encrypt.ts",
+        "decrypt": "ts-node src/decrypt.ts",
+        "rotate": "ts-node src/rotate-demo.ts"
+    },
+    "dependencies": {
+        "@aws-crypto/client-node": "^4.2.2",
+        "@aws-crypto/material-management": "^4.2.2",
+        "axios": "^1.13.6",
+        "dotenv": "^16.6.1"
+    },
+    "devDependencies": {
+        "@types/node": "^20.19.37",
+        "ts-node": "^10.9.2",
+        "typescript": "^5.9.3"
+    }
+}

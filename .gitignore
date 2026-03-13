@@ -1,0 +1,7 @@
+poc/node_modules
+poc/output
+poc/.env
+.env
+volume/data
+volume/logs
+create_dir.sh

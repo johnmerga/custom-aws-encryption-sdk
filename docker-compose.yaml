@@ -1,0 +1,43 @@
+services:
+  vault:
+    image: "hashicorp/vault:${VAULT_VERSION:-1.21}"
+    container_name: vault
+    restart: unless-stopped
+    privileged: true
+    ports:
+      - "${VAULT_PORT:-8200}:8200"
+      - "${VAULT_CLUSTER_PORT:-8201}:8201"
+    environment:
+      VAULT_ADDR: "http://0.0.0.0:8200"
+      VAULT_API_ADDR: "http://127.0.0.1:8200"
+      VAULT_CLUSTER_ADDR: "http://127.0.0.1:8201"
+      VAULT_LOG_LEVEL: "${VAULT_LOG_LEVEL:-info}"
+      VAULT_DISABLE_MLOCK: "${VAULT_DISABLE_MLOCK:-true}"
+    volumes:
+      - ${VAULT_CONFIG_DIR:-./volume/config}:/vault/config
+      - ${VAULT_DATA_DIR:-./volume/data}:/vault/data
+      - ${VAULT_LOGS_DIR:-./volume/logs}:/vault/logs
+    cap_add:
+      - IPC_LOCK
+    command: vault server -config=/vault/config/vault.hcl
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "wget",
+          "--quiet",
+          "--tries=1",
+          "--spider",
+          "http://127.0.0.1:8200/v1/sys/health?standbyok=true&sealedcode=204&uninitcode=204",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    networks:
+      - vault-net
+
+networks:
+  vault-net:
+    name: vault-net
+    driver: bridge
