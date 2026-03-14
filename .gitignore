@@ -1,4 +1,4 @@
-poc/node_modules
+node_modules
 poc/output
 poc/.env
 .env
@@ -6,3 +6,5 @@ volume/data
 volume/logs
 create_dir.sh
 poc/dist
+volume
+dist
