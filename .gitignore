@@ -5,3 +5,4 @@ poc/.env
 volume/data
 volume/logs
 create_dir.sh
+poc/dist

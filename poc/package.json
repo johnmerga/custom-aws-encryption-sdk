@@ -1,22 +1,30 @@
 {
-    "name": "vault-enc-sdk-poc",
-    "version": "1.0.0",
-    "private": true,
-    "description": "POC: AWS Encryption SDK + HashiCorp Vault Transit (envelope encryption + key rotation)",
-    "scripts": {
-        "encrypt": "ts-node src/encrypt.ts",
-        "decrypt": "ts-node src/decrypt.ts",
-        "rotate": "ts-node src/rotate-demo.ts"
-    },
-    "dependencies": {
-        "@aws-crypto/client-node": "^4.2.2",
-        "@aws-crypto/material-management": "^4.2.2",
-        "axios": "^1.13.6",
-        "dotenv": "^16.6.1"
-    },
-    "devDependencies": {
-        "@types/node": "^20.19.37",
-        "ts-node": "^10.9.2",
-        "typescript": "^5.9.3"
-    }
+  "name": "vault-enc-sdk-poc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "POC: AWS Encryption SDK + HashiCorp Vault Transit (envelope encryption + key rotation)",
+  "scripts": {
+    "encrypt": "ts-node src/encrypt.ts",
+    "decrypt": "ts-node src/decrypt.ts",
+    "rotate": "ts-node src/rotate-demo.ts",
+    "ipc:server": "ts-node src/ipc/server.ts",
+    "ipc:demo": "ts-node src/ipc/client-example.ts",
+    "build:prod": "tsc -p .",
+    "encrypt:prod": "node dist/encrypt.js",
+    "decrypt:prod": "node dist/decrypt.js",
+    "ipc:server:prod": "node dist/ipc/server.js",
+    "ipc:demo:prod": "node dist/ipc/client-example.js"
+  },
+  "dependencies": {
+    "@aws-crypto/client-node": "^4.2.2",
+    "@aws-crypto/material-management": "^4.2.2",
+    "axios": "^1.13.6",
+    "dotenv": "^16.6.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.37",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
 }
+

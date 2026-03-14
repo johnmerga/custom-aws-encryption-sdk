@@ -34,8 +34,15 @@ services:
       timeout: 5s
       retries: 5
       start_period: 15s
-    networks:
-      - vault-net
+    network_mode: "host"
+    # networks:
+    #   - vault-net
+
+  php_legacy_test:
+    image: devilbox/php-fpm:5.4-work
+    volumes:
+      - ./:/app
+    command: ["tail", "-f", "/dev/null"]
 
 networks:
   vault-net:
